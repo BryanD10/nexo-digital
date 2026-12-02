@@ -37,7 +37,7 @@
 .site-demo-pill::before { width: 6px; height: 6px; content: ""; background: #d68b5d; border-radius: 50%; }
 .site-pages { min-height: 520px; }
 .site-screen { min-height: 520px; }
-.site-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 11px 28px; color: #777f77; background: #eeece3; font-size: 8px; font-weight: 750; letter-spacing: .1em; }
+.site-demo .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 11px 28px; color: #777f77; background: #eeece3; font-size: 8px; font-weight: 750; letter-spacing: .1em; }
 .site-overline { display: block; color: #938a74; font-size: 8px; font-weight: 850; letter-spacing: .16em; line-height: 1.4; }
 .site-button { min-height: 42px; display: inline-flex; align-items: center; justify-content: space-between; gap: 23px; padding: 0 16px; border: 0; border-radius: 3px; font-size: 10px; font-weight: 750; transition: transform .2s ease, background .2s ease, color .2s ease; }
 .site-button:hover { transform: translateY(-2px); }
@@ -102,7 +102,7 @@
 .site-booking-note > strong { font: 27px/1 Georgia, serif; }
 .site-booking-note > span { color: #c1c7bd; font-size: 9px; line-height: 1.5; }
 .site-booking-note > div { width: 100%; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.2); color: #bdc7b7; font-size: 7px; font-weight: 800; letter-spacing: .1em; }
-.site-footer-marea { color: #807f73; background: #e7e5da; }
+.site-demo .site-footer-marea { color: #807f73; background: #e7e5da; }
 
 /* ONDA: a fictional independent fashion label with a graphic editorial shop. */
 .site-demo-onda { --site-ink: #16191b; --site-muted: #737678; --site-paper: #f2f0eb; --site-line: rgba(21, 25, 27, .13); background: #f2f0eb; }
@@ -188,7 +188,7 @@
 .onda-manifesto > p { max-width: 540px; margin: 0 auto; color: #72787a; font-size: 11px; line-height: 1.8; }
 .onda-manifesto > div { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
 .onda-manifesto > div span { padding: 7px 10px; color: #4b5051; border: 1px solid #d5d2cb; font-size: 7px; font-weight: 850; letter-spacing: .12em; }
-.site-footer-onda { color: #a8aaa6; background: #191d20; }
+.site-demo .site-footer-onda { color: #a8aaa6; background: #191d20; }
 
 /* MESA NATIVA: warm, ingredient-led restaurant with a safe reservation preview. */
 .site-demo-nativa { --site-ink: #29251f; --site-muted: #7b7367; --site-paper: #f4eee3; --site-line: rgba(44, 37, 30, .13); background: #f4eee3; }
@@ -243,7 +243,7 @@
 .nativa-reservation-aside > span { color: #d4ae87; font: 750 8px/1 ui-monospace, monospace; letter-spacing: .1em; }
 .nativa-reservation-aside > b { font: 400 26px/1.1 Georgia, serif; }
 .nativa-reservation-aside > small { color: #d6c5b0; font: 750 7px/1.5 "DM Sans", sans-serif; letter-spacing: .1em; }
-.site-footer-nativa { color: #887a69; background: #e9dfce; }
+.site-demo .site-footer-nativa { color: #887a69; background: #e9dfce; }
 
 @media (max-width: 760px) {
   .site-demo { min-height: 570px; }
@@ -272,7 +272,7 @@
   .site-booking-form { grid-template-columns: 1fr 1fr; padding: 13px; }
   .site-booking-form label:nth-child(3) { grid-column: 1 / -1; }
   .site-booking-note { min-height: 135px; }
-  .site-footer { align-items: flex-start; flex-direction: column; gap: 5px; padding: 12px 15px; font-size: 7px; }
+  .site-demo .site-footer { align-items: flex-start; flex-direction: column; gap: 5px; padding: 12px 15px; font-size: 7px; }
   .onda-campaign-hero { grid-template-columns: 1fr; }
   .onda-campaign-copy { min-height: 305px; padding: 29px 20px 25px; }
   .onda-campaign-copy h3 { font-size: clamp(45px, 12vw, 63px); }

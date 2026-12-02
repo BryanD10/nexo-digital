@@ -1,0 +1,83 @@
+#nexo-lab{--cyan:#58d9dd;--orange:#ff8a50;font-family:Inter,Arial,sans-serif;color:#edf3f3;background:#0b1116;border-radius:18px;overflow:hidden}
+#nexo-lab *{box-sizing:border-box}#nexo-lab button{font:inherit;cursor:pointer}#nexo-lab button:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+#nexo-lab .lab-header{display:flex;align-items:center;justify-content:space-between;padding:22px 32px;border-bottom:1px solid #ffffff12;gap:12px;padding-right:100px}
+#nexo-lab .lab-logo{font-size:21px;letter-spacing:-1px;font-weight:600}#nexo-lab .lab-logo>span{color:var(--cyan)}
+#nexo-lab .lab-edition{color:#738892;font-size:10px;letter-spacing:1.6px}
+#nexo-lab .lab-intro{display:flex;justify-content:space-between;align-items:end;padding:30px 32px 20px;gap:20px}
+#nexo-lab .lab-kicker{color:var(--cyan);letter-spacing:2px;font-size:10px;margin:0 0 12px}
+#nexo-lab h2{font-size:36px;line-height:1.08;letter-spacing:-1.4px;font-weight:500;margin:0}
+#nexo-lab .lab-intro>p{color:#8fa4ad;font-size:13px;line-height:1.7;margin:0}
+#nexo-lab .lab-select{display:flex;gap:8px;padding:0 32px;flex-wrap:wrap}
+#nexo-lab .lab-select button{display:flex;gap:12px;align-items:center;color:#768c96;background:#121c24;border:1px solid #24343f;border-radius:8px;padding:11px 16px;font-size:11px;transition:.2s}
+#nexo-lab .lab-select button>span{font-size:12px;color:#b8c8cf}
+#nexo-lab .lab-select button[aria-pressed=true]{background:#20383d;border-color:#50888e;color:#63d9dc}
+#nexo-lab .lab-select button[aria-pressed=true]>span{color:#efffff}
+#nexo-lab .lab-stage{position:relative;height:410px;background:radial-gradient(ellipse at 50% 53%,#20323c 0,#0b1116 70%);overflow:hidden}
+#nexo-lab canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+#nexo-lab .lab-corner,#nexo-lab .lab-angle{position:absolute;bottom:18px;color:#6f8996;font-size:10px;letter-spacing:1px;pointer-events:none}
+#nexo-lab .lab-corner{left:32px}#nexo-lab .lab-angle{right:32px;letter-spacing:0}
+#nexo-lab .lab-loading{position:absolute;inset:0;display:grid;place-items:center;background:#0b1116;color:#9cb5bf;font-size:13px}
+#nexo-lab .lab-loading[hidden]{display:none}
+#nexo-lab .lab-controls{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 32px;border-top:1px solid #24323c}
+#nexo-lab .lab-tag{color:#748e9a;font-size:10px;letter-spacing:1.4px}
+#nexo-lab .lab-description{color:#d0dcdf;font-size:13px;line-height:1.5;margin:7px 0 0}
+#nexo-lab .lab-run{border:0;border-radius:8px;background:#f5a471;color:#192027;font-weight:600;font-size:12px;display:flex;align-items:center;gap:22px;padding:15px 18px;white-space:nowrap;transition:.2s}
+#nexo-lab .lab-run:hover{background:#ffc395;transform:translateY(-2px)}#nexo-lab .lab-run:disabled{opacity:.55;cursor:default;transform:none}
+#nexo-lab .lab-run>span{font-size:18px}
+#nexo-lab .lab-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 32px}
+#nexo-lab .lab-steps>div{padding:14px 12px;background:#111d25;border-radius:7px;display:flex;align-items:center;gap:9px;color:#8096a1;border:1px solid transparent;transition:.35s}
+#nexo-lab .lab-steps span{font-size:11px;color:#567280}#nexo-lab .lab-steps b{font-size:11px;font-weight:500}
+#nexo-lab .lab-steps .is-active{background:#19363a;color:#c7ffff;border-color:#387679}
+#nexo-lab .lab-steps .is-done{color:#b5d4c8}#nexo-lab .lab-steps .is-done span{color:#83c8a3}
+#nexo-lab .lab-bottom{display:flex;justify-content:space-between;gap:12px;padding:17px 32px 24px;align-items:center}
+#nexo-lab .lab-status{color:#96b2bf;font-size:11px;line-height:1.5;margin:0}#nexo-lab .lab-bottom>span{font-size:10px;color:#6b8592;white-space:nowrap}
+@media(max-width:580px){#nexo-lab .lab-header{padding:18px 20px;padding-right:90px}#nexo-lab .lab-edition{display:none}#nexo-lab .lab-intro{padding:24px 20px 18px}#nexo-lab h2{font-size:30px}#nexo-lab .lab-intro>p{display:none}#nexo-lab .lab-select{padding:0 20px;gap:6px}#nexo-lab .lab-select button{padding:10px;gap:6px}#nexo-lab .lab-stage{height:325px}#nexo-lab .lab-controls{padding:17px 20px;flex-direction:column;align-items:stretch;gap:14px}#nexo-lab .lab-run{justify-content:space-between}#nexo-lab .lab-steps{padding:0 20px;gap:5px}#nexo-lab .lab-steps>div{padding:10px 7px;flex-direction:column;align-items:start;gap:5px}#nexo-lab .lab-steps b{font-size:11px}#nexo-lab .lab-bottom{padding:15px 20px 20px;flex-direction:column;align-items:start}#nexo-lab .lab-corner{left:20px}#nexo-lab .lab-angle{right:20px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){#nexo-lab *{transition:none!important}}
+
+/* Homepage integration: generous scene, readable controls, one-column mobile layout. */
+.launch-lab{position:relative;z-index:2;min-width:0;width:100%;align-self:center}
+#nexo-lab{font-family:var(--font-body,'DM Sans',sans-serif);border:1px solid #273c47;box-shadow:0 28px 70px #0003}
+#nexo-lab .lab-intro{padding:21px 23px 18px}
+#nexo-lab .lab-kicker{font-size:11px}
+#nexo-lab h2{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:27px;letter-spacing:-.8px;line-height:1.15;color:#edf3f3}
+#nexo-lab .lab-intro>p{font-size:12px}
+#nexo-lab .lab-select{padding:0 23px;gap:7px}
+#nexo-lab .lab-select button{min-height:44px;padding:10px 14px;font-size:12px}
+#nexo-lab .lab-select button>span{font-size:13px}
+#nexo-lab .lab-stage{height:285px}
+#nexo-lab .lab-controls{padding:16px 23px;gap:14px}
+#nexo-lab .lab-description{font-size:13px;max-width:285px}
+#nexo-lab .lab-run{font-size:13px;min-height:48px;white-space:normal;flex-shrink:0;max-width:220px}
+#nexo-lab .lab-tag{font-size:11px}
+#nexo-lab .lab-steps{padding:0 23px;gap:7px}
+#nexo-lab .lab-steps>div{padding:10px 8px;gap:7px}
+#nexo-lab .lab-steps b{font-size:12px;line-height:1.3}
+#nexo-lab .lab-bottom{padding:12px 23px 13px;flex-direction:column;align-items:flex-start;gap:5px;min-height:67px}
+#nexo-lab .lab-status{font-size:12px}
+#nexo-lab .lab-bottom>span{font-size:11px}
+#nexo-lab .lab-demo-link{display:block;padding:13px 23px;color:#9ce0e2;background:#13252d;border-top:1px solid #273b44;font-size:13px;font-weight:500;text-align:center;transition:background .2s}
+#nexo-lab .lab-demo-link:hover{background:#203e48}
+#nexo-lab .lab-demo-link:focus-visible{outline:2px solid #58d9dd;outline-offset:-4px}
+#nexo-lab .lab-loading{z-index:1;padding:30px;text-align:center}
+@media(max-width:1100px){
+ #nexo-lab .lab-stage{height:360px}
+}
+@media(max-width:650px){
+ #nexo-lab .lab-intro{padding:19px 16px 16px}
+ #nexo-lab h2{font-size:25px}
+ #nexo-lab .lab-intro>p{display:none}
+ #nexo-lab .lab-select{padding:0 16px;gap:6px}
+ #nexo-lab .lab-select button{flex:1;justify-content:center;padding:10px 7px;gap:5px}
+ #nexo-lab .lab-select button>span{font-size:12px}
+ #nexo-lab .lab-select button{font-size:11px}
+ #nexo-lab .lab-stage{height:270px}
+ #nexo-lab .lab-controls{padding:15px 16px;flex-direction:column;align-items:stretch}
+ #nexo-lab .lab-description{max-width:100%;font-size:14px}
+ #nexo-lab .lab-run{max-width:none;width:100%;justify-content:space-between;font-size:14px}
+ #nexo-lab .lab-steps{padding:0 16px;gap:5px}
+ #nexo-lab .lab-steps>div{flex-direction:column;align-items:flex-start;padding:10px 7px}
+ #nexo-lab .lab-steps b{font-size:12px}
+ #nexo-lab .lab-bottom{padding:12px 16px;min-height:78px}
+ #nexo-lab .lab-corner{left:16px}
+ #nexo-lab .lab-angle{right:16px;font-size:10px}
+}

@@ -801,3 +801,43 @@
     });
   }
 })();
+
+(() => {
+  const canvas = document.querySelector('.studio-particles');
+  const scene = document.querySelector('.studio-scene');
+  if (!canvas || !scene) return;
+  const ctx = canvas.getContext('2d', { alpha: true });
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w = 0, h = 0, frame = 0, last = 0, particles = [], active = true;
+  const resize = () => {
+    const box = scene.getBoundingClientRect(), ratio = Math.min(devicePixelRatio || 1, 1.25);
+    w = box.width; h = box.height; canvas.width = w * ratio; canvas.height = h * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const count = Math.min(42, Math.max(24, Math.round(w / 12)));
+    particles = Array.from({length: count}, (_, i) => {
+      const n = i * 91.337 + 18.51;
+      return {x:((Math.sin(n)*43758.54)%1+1)%1*w,y:((Math.sin(n*2.4)*96321.91)%1+1)%1*h,p:n%6.28,v:.16+(i%5)*.035,r:i%8===0?1.35:.65};
+    });
+  };
+  const draw = (now) => {
+    if (!active) return;
+    if (!reduced && now-last<40) { frame=requestAnimationFrame(draw); return; }
+    last=now; ctx.clearRect(0,0,w,h);
+    const t=now/1000;
+    const points=particles.map(q=>({x:(q.x+Math.sin(t*q.v+q.p)*10+w)%w,y:(q.y+Math.cos(t*q.v*.8+q.p)*9+h)%h,q}));
+    for(let i=0;i<points.length;i++){
+      const a=points[i];
+      for(let j=i+1;j<Math.min(points.length,i+5);j++){
+        const b=points[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
+        if(d<3600){ctx.strokeStyle=`rgba(78,192,199,${(1-Math.sqrt(d)/60)*.2})`;ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+      }
+      ctx.fillStyle=a.q.r>1?'rgba(201,241,120,.8)':'rgba(135,190,187,.58)';ctx.beginPath();ctx.arc(a.x,a.y,a.q.r,0,6.283);ctx.fill();
+    }
+    if(!reduced) frame=requestAnimationFrame(draw);
+  };
+  resize();
+  const observer=new IntersectionObserver(([entry])=>{active=entry.isIntersecting;cancelAnimationFrame(frame);if(active)frame=requestAnimationFrame(draw);});
+  observer.observe(scene);
+  if(!reduced)new ResizeObserver(()=>{resize();}).observe(scene);
+  frame=requestAnimationFrame(draw);
+})();
