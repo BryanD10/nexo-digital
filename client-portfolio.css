@@ -121,7 +121,6 @@
   .client-work-heading > p { font-size: 12px; }
   .client-project-grid { grid-template-columns: 1fr; gap: 12px; }
   .client-project-visual { aspect-ratio: 1.42; }
-  .client-visual-title { font-size: 29px; }
   .client-project-content > p { min-height: unset; }
 }
 @media (prefers-reduced-motion: reduce) {
