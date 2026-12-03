@@ -1,5 +1,6 @@
 (() => {
  const root=document.getElementById('nexo-lab'), canvas=root.querySelector('canvas'), run=root.querySelector('.lab-run'), status=root.querySelector('.lab-status'), steps=[...root.querySelectorAll('.lab-steps>div')], buttons=[...root.querySelectorAll('[data-mode]')];
+ if(!window.THREE){const loading=root.querySelector('.lab-loading');loading.hidden=false;loading.textContent='La escena interactiva no está disponible. Puedes probar el sistema completo en el enlace inferior.';status.textContent='La vista 3D no pudo cargarse.';run.disabled=true;return;}
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const presets={
  store:{button:'Simular una venta',description:'Una compra conecta tu tienda, inventario y ventas.',steps:['Pedido recibido','Stock reservado','Venta registrada'],messages:['Compra recibida: 2 productos por $48.','Inventario actualizado: 2 unidades reservadas.','Venta registrada: $48. Equipo avisado.'],object:'TIENDA ONLINE',result:'VENTAS / USD',value:'$48',initial:'$0'},
